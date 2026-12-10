@@ -9,7 +9,7 @@ $config_arr = array(
 
         // roClassName => Booking,
 
-        'x_module_means_company' => false,
+        'take_branch_name_from_server_name' => false,
 
 
         'application_name' => ['ar' => 'صيدلية العيادة', 'en' => 'Clinic pharmacy',],
