@@ -1,4 +1,4 @@
 <?php
-$NOM_SITE["ar"] = 'صيدلية العيادة';
-$NOM_SITE["en"] = 'Clinic pharmacy';
-$NOM_SITE["fr"] = 'Pharmacie de la clinique';
+$NOM_SITE["ar"] = 'إدارة البيوع والمحاسبة';
+$NOM_SITE["en"] = 'Sales and Accounting Management';
+$NOM_SITE["fr"] = 'Gestion des ventes et comptabilité';

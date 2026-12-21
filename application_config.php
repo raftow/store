@@ -11,8 +11,7 @@ $config_arr = array(
 
         'take_branch_name_from_server_name' => false,
 
-
-        'application_name' => ['ar' => 'صيدلية العيادة', 'en' => 'Clinic pharmacy',],
+        'application_name' => ['ar' => 'إدارة البيوع والمحاسبة', 'en' => 'Sales and Accounting Management', 'fr' => 'Gestion des ventes et comptabilité'],
 
         'no_menu_for_login' => true,
 

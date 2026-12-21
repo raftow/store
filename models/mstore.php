@@ -45,19 +45,19 @@ class Mstore extends AFWObject
         } else return null;
     }
 
-    public static function loadByMainIndex($lookup_code, $create_obj_if_not_found = false)
+    public static function loadByMainIndex(string $branch_code, $create_obj_if_not_found = false)
     {
-        if (!$lookup_code) throw new AfwRuntimeException("loadByMainIndex : lookup_code is mandatory field");
+        if (!$branch_code) throw new AfwRuntimeException("loadByMainIndex : branch_code is mandatory field");
 
 
         $obj = new Mstore();
-        $obj->select("lookup_code", $lookup_code);
+        $obj->select("branch_code", $branch_code);
 
         if ($obj->load()) {
             if ($create_obj_if_not_found) $obj->activate();
             return $obj;
         } elseif ($create_obj_if_not_found) {
-            $obj->set("lookup_code", $lookup_code);
+            $obj->set("branch_code", $branch_code);
 
             $obj->insertNew();
             if (!$obj->id) return null; // means beforeInsert rejected insert operation
@@ -201,7 +201,7 @@ class Mstore extends AFWObject
 
     public function updateOrgunit($lang = "ar")
     {
-        $hrm_code = $this->getVal("lookup_code");
+        $hrm_code = $this->getVal("branch_code");
         if (!$hrm_code) return ["please define sale point code before and if the organization is already in HRM system use the same hrm-code to avoid create a duplicated orgunit"];
 
         $parent_orgunit_id = 1;

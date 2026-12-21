@@ -14,8 +14,7 @@ class StoreMstoreAfwStructure
                         $obj->ORDER_BY_FIELDS = "name_ar";
                         $obj->editByStep = true;
                         $obj->editNbSteps = 2;
-                        $obj->UNIQUE_KEY = array('lookup_code');
-                        // $obj->UNIQUE_KEY2 = array('orgunit_id');
+                        $obj->UNIQUE_KEY = array('orgunit_id', 'branch_code');
 
                         $obj->showQeditErrors = true;
                         $obj->showRetrieveErrors = true;
@@ -110,7 +109,7 @@ class StoreMstoreAfwStructure
                         'CSS' => 'width_pct_50',
                 ),
 
-                'lookup_code' => array(
+                'branch_code' => array(
                         'SEARCH' => true,
                         'QSEARCH' => true,
                         'SHOW' => true,

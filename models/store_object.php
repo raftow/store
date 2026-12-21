@@ -1101,29 +1101,25 @@ class StoreObject extends AfwMomkenObject
         return [$objective, $value, $value_class, $objective_red, $objective_orange];
     }
 
-    public static function list_of_application_table_id()
+    public static function list_of_owner_type_enum()
     {
         $lang = AfwLanguageHelper::getGlobalLanguage();
-        return self::application_table()[$lang];
+        return self::owner_type()[$lang];
     }
 
-    public static function application_table()
+    public static function owner_type()
     {
-        $arr_list_of_application_table = array();
+        $arr_list_of_owner_type = array();
 
-        $arr_list_of_application_table['ar'][1] = 'المتقدمون';
-        $arr_list_of_application_table['en'][1] = 'Applicants';
-        $arr_list_of_application_table['code'][1] = 'applicant';
+        $arr_list_of_owner_type['ar'][1] = 'شركة';
+        $arr_list_of_owner_type['en'][1] = 'Company';
+        $arr_list_of_owner_type['code'][1] = 'company';
 
-        $arr_list_of_application_table['ar'][2] = 'رغبات المتقدم';
-        $arr_list_of_application_table['en'][2] = 'Applicant desires';
-        $arr_list_of_application_table['code'][2] = 'adesire';
+        $arr_list_of_owner_type['ar'][2] = 'عميل';
+        $arr_list_of_owner_type['en'][2] = 'Customer';
+        $arr_list_of_owner_type['code'][2] = 'customer';
 
-        $arr_list_of_application_table['ar'][3] = 'طلبات التقديم';
-        $arr_list_of_application_table['en'][3] = 'Applications';
-        $arr_list_of_application_table['code'][3] = 'application';
-
-        return $arr_list_of_application_table;
+        return $arr_list_of_owner_type;
     }
 
     public static function answer_table()
