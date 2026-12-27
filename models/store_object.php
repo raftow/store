@@ -181,6 +181,56 @@ class StoreObject extends AfwMomkenObject
         return $arr_list_of_newold;
     }
 
+    public static function code_of_bank_enum($lkp_id = null)
+    {
+        $lang = AfwLanguageHelper::getGlobalLanguage();
+        if ($lkp_id)
+            return self::bank()['code'][$lkp_id];
+        else
+            return self::bank()['code'];
+    }
+
+    public static function name_of_bank_enum($bank_enum, $lang = 'ar')
+    {
+        return self::bank()[$lang][$bank_enum];
+    }
+
+    public static function list_of_bank_enum()
+    {
+        $lang = AfwLanguageHelper::getGlobalLanguage();
+        return self::bank()[$lang];
+    }
+
+    public static function bank_to_stock_movement($bank)
+    {
+        if ($bank == 1)
+            return 1;
+        return 2;
+    }
+
+    public static function bank()
+    {
+        $arr_list_of_bank = array();
+
+        $arr_list_of_bank['code'][1] = 'RAJHI';
+        $arr_list_of_bank['ar'][1] = 'بنك الراجحي';
+        $arr_list_of_bank['en'][1] = 'Rajhi bank';
+
+        $arr_list_of_bank['code'][2] = 'ENMA';
+        $arr_list_of_bank['ar'][2] = 'بنك الانماء';
+        $arr_list_of_bank['en'][2] = 'Enma bank';
+
+        $arr_list_of_bank['code'][3] = 'RIYADH';
+        $arr_list_of_bank['ar'][3] = 'بنك الرياض';
+        $arr_list_of_bank['en'][3] = 'Riyadh bank';
+
+        $arr_list_of_bank['code'][4] = 'TIJARI';
+        $arr_list_of_bank['ar'][4] = 'البنك التجاري';
+        $arr_list_of_bank['en'][4] = 'Tijari bank';
+
+        return $arr_list_of_bank;
+    }
+
     public static function code_of_stock_sens_enum($lkp_id = null)
     {
         $lang = AfwLanguageHelper::getGlobalLanguage();

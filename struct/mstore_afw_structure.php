@@ -149,7 +149,7 @@ class StoreMstoreAfwStructure
                         'ANSWER' => 'orgunit',
                         'ANSMODULE' => 'hrm',
                         'RELATION' => 'OneToOneBidirectional',
-                        'READONLY' => false,
+                        'READONLY' => true,
                         'DNA' => true,
                         'CSS' => 'width_pct_50',
                 ),

@@ -5,7 +5,7 @@ $file_dir_name = dirname(__FILE__);
 
 // require_once("$file_dir_name/../afw/afw.php");
 
-class AccountRow extends AFWObject
+class AccountRow extends StoreObject
 {
 
     public static $MY_ATABLE_ID = 14042;
@@ -39,7 +39,10 @@ class AccountRow extends AFWObject
         } else return null;
     }
 
-    public static function loadByMainIndex(
+    /**
+     * @return AccountRow|null
+     */
+    public static function createOrUpdateAccountRow(
         int $account_wallet_id,
         int $thirdparty_wallet_id,
         string $operation_gdate,
@@ -58,6 +61,8 @@ class AccountRow extends AFWObject
         if (!$row_code) throw new AfwRuntimeException("loadByMainIndex : row_code is mandatory field");
         if (!$row_reference) throw new AfwRuntimeException("loadByMainIndex : row_reference is mandatory field");
 
+        if ($thirdparty_wallet_id == $account_wallet_id) throw new AfwRuntimeException("loadByMainIndex : account_wallet_id should be different than thirdparty_wallet_id ($account_wallet_id vs $thirdparty_wallet_id)");
+
 
         $obj = new AccountRow();
         $obj->select("account_wallet_id", $account_wallet_id);
@@ -68,9 +73,13 @@ class AccountRow extends AFWObject
 
         if ($obj->load()) {
             if ($create_obj_if_not_found) {
-                if (($obj->isActive()) and (($obj->getVal("credit") != $credit) or ($obj->getVal("debit") != $debit))) {
+                $old_credit = $obj->getVal("credit");
+                $old_debit = $obj->getVal("debit");
+                if (($obj->isActive()) and (($old_credit != $credit) or ($old_debit != $debit))) {
                     // المفروض أن هذا لا يحصل أبدا لأنه يفسد الحسابات ويلخبطها
-                    throw new AfwRuntimeException("Financial action not allowed : You are updating existing active wallet row with different data (credit=$credit, debit=$debit) : id=" . $obj->id);
+
+                    throw new AfwRuntimeException("Financial action not allowed : You are updating existing active wallet row with different data 
+                          (operation_gdate=$operation_gdate row_code=$row_code row_reference=$row_reference credit=$credit != $old_credit, debit=$debit != $old_debit) : id=" . $obj->id);
                 }
 
                 $obj->set("row_title", $row_title);
@@ -106,13 +115,13 @@ class AccountRow extends AFWObject
         $thirdparty_wallet_id = $this->getVal("account_wallet_id");
         $operation_gdate = $this->getVal("operation_gdate");
         $row_code = $this->getVal("row_code");
-        $row_reference = $this->getVal("row_reference");
+        $row_reference = $this->getVal("row_reference") . "-THP";
         $row_title = $this->getVal("row_title");
         $payment_ref = $this->getVal("payment_ref");
-        $credit = $this->getVal("debit");
-        $debit = $this->getVal("credit");
+        $credit = floatval($this->getVal("debit"));
+        $debit = floatval($this->getVal("credit"));
         $thirdparty_row_id = $this->id;
-        return self::loadByMainIndex(
+        return self::createOrUpdateAccountRow(
             $account_wallet_id,
             $thirdparty_wallet_id,
             $operation_gdate,

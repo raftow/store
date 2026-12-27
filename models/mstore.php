@@ -68,7 +68,7 @@ class Mstore extends AFWObject
 
 
 
-    public static function loadByOrgunitId($orgunit_id)
+    public static function loadByOrgunitId(int $orgunit_id)
     {
         $create_obj_if_not_found = false;
         if (!$orgunit_id) throw new AfwRuntimeException("loadByMainIndex : orgunit_id is mandatory field");
